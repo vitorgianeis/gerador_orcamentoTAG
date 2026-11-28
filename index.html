@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orçamento | TAG Som e Luz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090913;--card:#12121F;--borda:#272740;--tx:#F3F3F9;--mudo:#A4A4BC;--campo:#0C0C17;--rosa:#E23C93;--rosa2:#B81F72;
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tx);background:var(--bg);color-scheme:dark;box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-size:14.5px;line-height:1.5}
+
+.hero{background:radial-gradient(55% 130% at 88% 0,rgba(226,60,147,.38),transparent 62%),radial-gradient(50% 110% at 12% 110%,rgba(91,42,158,.55),transparent 70%),#0B0B18;border-bottom:1px solid var(--borda)}
+.topo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:1280px;margin:0 auto;padding:16px 24px}
+.tl{height:44px;width:44px;object-fit:contain}
+.tn{font-weight:700;font-size:1.1rem}
+.topo #novo{margin-left:auto}
+.topo select{width:auto;max-width:240px;margin:0}
+.hi{display:flex;justify-content:space-between;align-items:center;gap:32px;max-width:1280px;margin:0 auto;padding:28px 24px 72px}
+.eb{margin:0 0 10px;color:var(--rosa);font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+h1{margin:0 0 14px;font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.08;font-weight:700;text-transform:uppercase}
+h1 em{display:block;font-style:normal;color:var(--rosa)}
+.hero .sub{margin:0;max-width:440px;color:#D4D4E4}
+.oferta{flex:none;min-width:260px;padding:22px 28px;text-align:center;border:1.5px solid var(--rosa);border-radius:4px;background:rgba(9,9,19,.72);box-shadow:0 0 44px rgba(226,60,147,.28)}
+.oferta span{display:block;color:var(--rosa);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.oferta strong{display:block;font-size:2.3rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.oferta small{color:var(--mudo)}
+
+button{font:inherit;cursor:pointer;border-radius:3px;background:transparent;color:var(--tx);border:1px solid var(--borda);padding:10px 14px}
+.pri,.ghost{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:13px 20px}
+.pri{background:#C22D7D;border-color:#C22D7D;color:#fff}
+.pri:hover{background:var(--rosa2);border-color:var(--rosa2)}
+.ghost{border-color:#fff;color:#fff}.ghost:hover{background:rgba(255,255,255,.12)}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+
+.busca{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr) auto auto;gap:16px;align-items:end;width:calc(100% - 48px);max-width:1232px;margin:-36px auto 28px;padding:16px 20px;background:#fff;color:#222;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45);color-scheme:light}
+.busca label{font-size:.75rem;font-weight:500;color:#666}
+.busca input,.busca select{background:#fff;color:#222;border-color:#D9DBE4}
+.pri.alt{background:#fff;color:var(--rosa2)}.pri.alt:hover{background:var(--rosa-claro,#FCE7F0)}
+
+.app{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:32px;max-width:1280px;margin:0 auto;padding:0 24px 48px;align-items:start}
+.editor{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}
+fieldset{margin:0 0 14px;padding:14px 16px 6px;background:var(--card);border:1px solid var(--borda);border-radius:10px}
+legend{font-weight:600;padding:0 8px}
+.f{display:block;margin-bottom:12px;font-size:.78rem;color:var(--mudo)}
+input,textarea,select{display:block;width:100%;margin-top:4px;padding:9px 10px;font:inherit;color:var(--tx);background:var(--campo);border:1px solid var(--borda);border-radius:6px}
+textarea{resize:vertical;min-height:74px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.linha{display:grid;grid-template-columns:1fr 1fr 40px;gap:8px 12px;align-items:end;margin-bottom:10px;padding:12px;background:var(--campo);border:1px solid var(--borda);border-radius:8px}
+.linha input,.linha textarea{background:var(--card)}
+.linha .d{grid-column:1/3}.linha .d2{grid-column:1/4}.linha .f{margin:0}.linha textarea{min-height:56px}
+button.x{height:38px;padding:0;font-size:1.2rem;color:var(--mudo)}
+button.x:hover{color:#FF6B7A;border-color:#FF6B7A}
+button.add{margin:12px 0;width:100%;border-style:dashed}
+.chk{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:.85rem}
+.chk input{width:auto;margin:0;accent-color:var(--rosa)}
+.aviso{font-size:.78rem;color:var(--mudo);margin:0}
+
+.papel{--pb:#0F0F1C;--pc:#181829;--pt:#F3F3F9;--pm:#A4A4BC;--pl:#2C2C45;--pr:#E8509F;
+  width:100%;max-width:794px;min-height:1000px;margin:0 auto;padding:32px;display:flex;flex-direction:column;background:var(--pb);color:var(--pt);border:1px solid var(--pl);border-radius:12px}
+.papel.claro{--pb:#fff;--pc:#F5F5FA;--pt:#1B1F33;--pm:#5B6676;--pl:#D9DCE5;--pr:#B81F72}
+.cab{display:flex;align-items:center;gap:20px;padding:20px 24px;color:#fff;border-radius:10px;background:linear-gradient(115deg,#1A1033 0%,#4A1D78 55%,#B81F72 135%)}
+.logo{height:72px;width:72px;object-fit:contain;flex:none}
+.cabt{margin-left:auto;text-align:right;font-size:.8rem;line-height:1.55}
+.cabt b{display:block;font-size:.92rem}
+.cabt span{white-space:pre-line;color:#E4DDF2}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding:14px 18px;background:var(--pc);border-left:4px solid var(--rosa);border-radius:0 8px 8px 0}
+.barra h2{margin:0;font-size:1.1rem;text-transform:uppercase}
+.barra p{margin:0;font-size:.8rem;font-weight:600;color:var(--pr);text-align:right}
+.cli{margin:18px 0 4px;padding:12px 16px;background:var(--pc);border:1px solid var(--pl);border-radius:8px}
+.cli b{display:block;font-size:1.02rem}
+.cli span{display:block;color:var(--pm);font-size:.86rem;white-space:pre-line}
+.cli .ev{color:var(--pt);font-weight:500;margin-top:4px}
+.papel h3{position:relative;margin:26px 0 10px;padding-bottom:9px;font-size:.95rem;border-bottom:1px solid var(--pl)}
+.papel h3::after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:3px;background:var(--rosa)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-weight:500;color:var(--pm);font-size:.78rem;padding:0 8px 8px;border-bottom:1px solid var(--pl)}
+td{padding:12px 8px;border-bottom:1px solid var(--pl);vertical-align:top}
+tr{break-inside:avoid}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dsc ul,.caixa ul{margin:4px 0 0;padding-left:16px}
+.dsc ul{color:var(--pm);font-size:.82rem}
+.dsc li b{color:var(--pt);font-weight:600}
+.vazio{color:var(--pm);text-align:center}
+.itens{display:grid;gap:12px}
+.item{display:flex;flex-direction:column;gap:10px;padding:14px 16px;background:var(--pc);border:1px solid var(--pl);border-radius:10px;break-inside:avoid}
+.item h4{margin:0;font-size:1rem}
+.item ul{margin:6px 0 0;padding-left:16px;color:var(--pm);font-size:.82rem}
+.item li{margin-bottom:3px}
+.item li b{color:var(--pt);font-weight:600}
+.itv{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;padding-top:10px;border-top:1px solid var(--pl);font-variant-numeric:tabular-nums}
+.itv small{margin-right:auto;color:var(--pm)}
+.itv span{color:var(--pm);font-size:.8rem}
+.itv strong{font-size:1.1rem;color:var(--pr)}
+.tot{margin:20px 0 0 auto;width:min(100%,320px);font-variant-numeric:tabular-nums}
+.tot div{display:flex;justify-content:space-between;padding:4px 8px;color:var(--pm)}
+.tot .g{margin-top:8px;padding:12px 8px;border-top:2px solid var(--rosa);color:var(--pt);align-items:baseline;font-weight:600}
+.tot .g span:last-child{font-size:1.55rem;font-weight:700;color:var(--pr)}
+.caixa{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;padding:16px 18px;background:var(--pc);border:1px solid var(--pl);border-radius:10px;font-size:.83rem;break-inside:avoid}
+.caixa h4{margin:0;font-size:.88rem;color:var(--pr)}
+.caixa li{margin-bottom:6px}
+.caixa li b{font-weight:600}
+.obs{margin-top:20px;font-size:.86rem;white-space:pre-line}
+.obs b{display:block;color:var(--pr)}
+.ass{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:auto;padding-top:64px;text-align:center;font-size:.82rem;break-inside:avoid}
+.ass i{display:block;border-top:1px solid var(--pm);margin-bottom:4px}
+.ass b{display:block}.ass span{color:var(--pm)}
+
+@media screen and (max-width:900px){
+  .hi{flex-direction:column;align-items:flex-start;padding-bottom:56px}.oferta{width:100%}
+  .busca{grid-template-columns:1fr 1fr}.busca .pri{grid-column:1/3}
+  .app{grid-template-columns:1fr;padding:0 14px 32px}
+  .editor{position:static;max-height:none;padding:0}
+  .papel{padding:14px}
+  .cab,.barra,.caixa,.ass{display:block}
+  .cabt{text-align:left;margin:12px 0 0}.barra p{text-align:left;margin-top:6px}.ass div{margin-top:40px}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff}
+  .hero,.busca,.editor,#toast{display:none}
+  .app{display:block;padding:0;max-width:none}
+  .papel{--pb:#fff;--pc:#F5F5FA;--pt:#1B1F33;--pm:#5B6676;--pl:#D9DCE5;--pr:#B81F72;max-width:none;min-height:0;border:0;border-radius:0;padding:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:90vw;padding:12px 18px;border-radius:8px;background:#7A1F2B;color:#fff;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#toast.on{opacity:1}#toast.ok{background:#1F7A4D}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.invalido{border-color:#E5484D!important;box-shadow:0 0 0 2px rgba(229,72,77,.35)}
+.salvo{grid-column:1/-1;margin-top:-6px;text-align:right;font-size:.75rem;color:#666}.salvo:empty{display:none}
+label.add{position:relative;display:block;margin:12px 0;padding:10px 14px;text-align:center;border:1px dashed var(--borda);border-radius:3px;cursor:pointer}
+label.add:focus-within{outline:2px solid var(--rosa);outline-offset:2px}
+.acoes-mobile{display:none}
+@media screen and (max-width:900px){.editor{overflow:visible}.acoes-mobile{display:flex;gap:8px;position:sticky;bottom:0;padding:12px;background:var(--bg);border-top:1px solid var(--borda);z-index:10}.acoes-mobile .pri{flex:1}}
+@media screen and (max-width:520px){.linha{grid-template-columns:1fr 40px}.linha .d{grid-column:1/2}.linha .d2{grid-column:1/3}.linha .f:not(.d):not(.d2){grid-column:1/3}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;color:#fff">Este gerador precisa de JavaScript habilitado.</p></noscript>
+<span role="status" aria-live="polite" class="sr-only" id="statusTotal"></span>
+<div class="hero">
+  <nav class="topo">
+    <img class="tl" alt="" width="44" height="44">
+    <span class="tn">TAG Som e Luz</span>
+    <button type="button" class="ghost" id="novo">Novo orçamento</button>
+    <select id="abrir" aria-label="Abrir orçamento salvo"></select>
+    <button type="button" class="ghost" id="exportarTudo">Backup total</button>
+  </nav>
+  <div class="hi">
+    <div>
+      <p class="eb">Orçamentos TAG</p>
+      <h1>Monte o orçamento<br>do seu evento<br><em>em minutos</em></h1>
+      <p class="sub">Escolha os pacotes do catálogo, ajuste os valores e gere o PDF para o cliente.</p>
+    </div>
+    <aside class="oferta">
+      <span>Investimento total</span>
+      <strong id="totalHero">R$ 0,00</strong>
+      <small id="qtd"></small>
+    </aside>
+  </div>
+</div>
+
+<div class="busca">
+  <label>Cliente<input data-k="cliNome" placeholder="Nome do cliente"></label>
+  <label>Tipo de evento<select data-k="tipoEvento">
+    <option value="">Selecione</option><option value="casamento">Casamento</option><option value="aniversario">Aniversário</option>
+    <option value="corporativo">Evento corporativo</option><option value="formatura">Formatura</option><option value="outro">Outro</option></select></label>
+  <label>Data do evento<input type="date" data-k="evData"></label>
+  <label>Local<input data-k="evLocal" placeholder="Ex.: Salão Nova Era"></label>
+  <button type="button" class="pri" id="salvar">Salvar orçamento</button>
+  <button type="button" class="pri alt" id="imprimir">Imprimir ou salvar PDF</button>
+  <small id="salvoEm" class="salvo"></small>
+</div>
+
+<div class="app">
+
+  <form class="editor" onsubmit="return false" autocomplete="off">
+    <fieldset>
+      <legend>Contato do cliente</legend>
+      <label class="f">Telefone, e-mail ou endereço<textarea data-k="cliContato"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Itens</legend>
+      <label class="f">Catálogo de pacotes e upgrades<select id="cat"></select></label>
+      <label class="f">Equipamento do estoque<select id="est"></select></label>
+      <div id="itens"></div>
+      <button type="button" class="add" id="add">Adicionar item avulso</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Orçamento</legend>
+      <div class="duo">
+        <label class="f">Número<input data-k="numero"></label>
+        <label class="f">Data de emissão<input type="date" data-k="data"></label>
+        <label class="f">Validade (dias)<input type="number" min="0" data-k="dias"></label>
+        <label class="f">Desconto (%)<input type="number" min="0" max="100" step="any" data-k="desconto"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Condições</legend>
+      <label class="f">Forma de pagamento<input data-k="pagto"></label>
+      <label class="f">Duração do evento<input data-k="duracao"></label>
+      <label class="f">Diferenciais (uma linha por item)<textarea data-k="dif" rows="5"></textarea></label>
+      <label class="f">Observações<textarea data-k="obs"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dados da empresa</legend>
+      <label class="f">Razão social<input data-k="empNome"></label>
+      <label class="f">CNPJ, endereço e contato<textarea data-k="empContato" rows="4"></textarea></label>
+      <label class="f">Responsável pela assinatura<input data-k="resp"></label>
+    </fieldset>
+
+        <fieldset>
+      <legend>Aparência</legend>
+      <label class="chk"><input type="checkbox" id="claro"> Orçamento com fundo claro (gasta menos tinta ao imprimir)</label>
+      <button type="button" id="exportar" class="add">Exportar este orçamento em JSON (backup)</button>
+      <label class="add"><span>Importar JSON (backup)</span><input type="file" accept="application/json,.json" id="importar" class="sr-only"></label>
+    </fieldset>
+    <p class="aviso">Na janela de impressão, escolha “Salvar como PDF”.</p>
+    <div class="acoes-mobile"><button type="button" class="pri" id="salvarMobile">Salvar orçamento</button></div>
+  </form>
+
+  <main class="papel" id="papel"></main>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function init() {
+const $ = s => document.querySelector(s);
+const brl = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n||0);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const LOGO = 'data:image/jpeg;base64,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';
+const CUP = 'Com instalação e regulagem inclusas.';
+const PISO = 'Inclusos cabos dimerizados, rampas de acesso e cantoneiras de acabamento.';
+
+// Catálogo oficial 2026/2027: [nome, detalhes, preço]
+const CAT = [
+['Cerimônia',[
+ ['Opção A – Sonorização completa de cerimônia','Sistema de som profissional dimensionado para o local\nMesa de som de 6 canais + 2 microfones sem fio\nDJ / operador de áudio dedicado durante a celebração',990],
+ ['Opção B – Operação de DJ (som no local)','Recomendado para espaços que já possuem sonorização fixa\nDJ profissional com equipamentos de controle e mixagem\nConexão e teste de som prévio',590]]],
+['Recepção e pista de dança',[
+ ['Estrutura Torre','Estrutura: torres em alumínio Q30 + cabine para DJ\nVídeo: 2 TVs LED 50" para exibição de fotos e vídeos\nSom e iluminação: som para até 250 pessoas (mesa 6 canais, 2 microfones sem fio) + 4 Movings Beam 8R + 4 strobos LED + 2 efeitos LED + máquina de fumaça + mesa de iluminação',2490],
+ ['Estrutura Gol (popular)','Estrutura: formato Gol em alumínio Q30 + cabine para DJ + pista de LED Paris 4x4m\nVídeo: painel de LED 3x2 P2 4K\nSom e iluminação: som para até 250 pessoas + 4 Movings Beam 200 5R + 4 PAR LED + 3 globos espelhados (30cm) com motores + super strobo 3000W LED + fumaça',4490],
+ ['Estrutura em X ou 360','Estrutura: formato panorâmico em X ou 360° em alumínio Q30 + cabine DJ + pista de LED Paris 4x4\nVídeo: painel de LED 3x2 P2 4K\nSom e iluminação: som para até 250 pessoas + 8 Movings Beam 8R + 4 strobos LED + 1 globo (60cm) + 12 globos (30cm) + 4 PAR LED + mesa de luz Gran M.a + 2 fumaça up + operador DMX',6900],
+ ['Lustre Paris (premium)','Estrutura: Lustre Paris 4x4m + grid 4x4m Q30 + cabine DJ em Q30 + pista de LED Paris 4x4\nVídeo: Lustre Paris 4x4\nSom e iluminação: som para até 250 pessoas + 12 Movings Beam 8R + 4 strobos LED + mesa de luz Gran M.a + 2 fumaça up + operador DMX',7890],
+ ['Palco LED Show (imersivo)','Estrutura: torre Q30 + palco 6x3m + cabine DJ + pista de LED 4x4m\nEquipe: técnico de som + iluminador especializado\nVídeo: painel de LED 5x3 P2 4K\nSom e iluminação: som 1/1 (até 400 pessoas) + 12 Movings Beam 8R + 12 strobos LED + mesa de luz Gran M.a + 2 fumaça up + operador DMX',8890],
+ ['Esferas LED (lançamento)','Estrutura: 16 esferas de LED com elevação + grid 4x4m Q30 + cabine DJ em Q30 + pista de LED Paris 4x4m\nVídeo: painel de LED 3x2 P2 4K\nSom e iluminação: som para até 250 pessoas + 12 Movings Beam 8R + 4 strobos LED + mesa de luz Gran M.a + 2 fumaça up + operador DMX',9890]]],
+['Upgrades de pista e iluminação cênica',[
+ ['Piso de LED Paris 4x4m (efeito estrelado)',PISO,1200],
+ ['Piso de LED Paris 5x5m (efeito estrelado)',PISO,1500],
+ ['Piso de LED Paris 5x6m (efeito estrelado)',PISO,2000],
+ ['Painel de LED P2 (valor por m²)','Informe a metragem na quantidade',400],
+ ['Praticável de palco 2x1','',120],
+ ['Back line simples para banda','Corpo de bateria, microfones, pedestais, mesa de som, multicabos, amplificadores de baixo e guitarra, técnico de som',1700],
+ ['Ponto cênico (valor por ponto)',CUP,30],
+ ['Vara Pin Beam, 5 focos COB (valor por vara)',CUP,125],
+ ['Varal de lâmpada 100m',CUP,350]]]
+];
+
+const padrao = () => ({
+  empNome:'TAG SOM E LUZ PRODUÇÕES EM EVENTOS LTDA',
+  empContato:'CNPJ: 27.741.547/0001-02\nRua Domingos Diegues 52, Santa Felícia, São Carlos, CEP 13563-303\nTelefone: (16) 98171-9596\nE-mail: atendimentotagsomeluz@gmail.com',
+  resp:'Tales André Gaspar',
+  cliNome:'',cliContato:'',evData:'',evLocal:'',tipoEvento:'',numero:'001',data:hoje(),dias:10,desconto:0,
+  dif:'Transporte e logística inclusos: sem taxas extras para São Carlos/SP.\nEquipe especializada: montagem, passagem de som e apoio técnico.\nTodos os impostos inclusos: transparência total, sem custos ocultos.',
+  pagto:'Entrada facilitada + saldo em até 10 dias antes do evento.',
+  duracao:'5 horas de festa (horas adicionais sob consulta).',
+  obs:'', claro:false, itens:[]
+});
+const TIPOS = {casamento:'Casamento',aniversario:'Aniversário',corporativo:'Evento corporativo',formatura:'Formatura',outro:'Outro evento'};
+const CFG = ['empNome','empContato','resp','dif','claro'];
+const lerLista = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(e) { return []; } };
+const params = new URLSearchParams(location.search);
+let orcId = null, sujo = false, stOrc = '';
+let s = padrao();
+try { Object.assign(s, JSON.parse(localStorage.getItem('orcamentoCfg') || '{}')); } catch(e) {}
+let previewTimer;
+const agendarPreview = () => { clearTimeout(previewTimer); previewTimer = setTimeout(preview, 120); };
+const agora = () => { clearTimeout(previewTimer); preview(); };
+$('.tl').src = LOGO;
+function migrarOrcamento(o) {
+  if (!o._schemaVersion || o._schemaVersion < 2) {
+    const d = padrao();
+    o = {empNome:d.empNome, empContato:d.empContato, resp:d.resp, dif:d.dif, claro:false, ...o, _schemaVersion:2};
+  }
+  // if (o._schemaVersion < 3) { ...migração futura...; o._schemaVersion = 3; }
+  return o;
+}
+function aplicarOrcamento(bruto) {
+  const o = migrarOrcamento({...bruto});
+  Object.assign(s, {cliNome:String(o.cliente ?? ''), cliContato:String(o.clienteContato ?? ''), tipoEvento:o.tipoEvento || '', evData:o.data || '', evLocal:o.local || '',
+    numero:o.numero || s.numero, data:o.dataEmissao || (o.dataCriacao || '').slice(0,10) || hoje(), dias:o.dias ?? 10, desconto:o.desconto ?? 0,
+    pagto:o.pagto ?? s.pagto, duracao:o.duracao ?? s.duracao, obs:o.observacoes || '',
+    empNome:o.empNome, empContato:o.empContato, resp:o.resp, dif:o.dif, claro:!!o.claro,
+    itens:(Array.isArray(o.equipamentos) ? o.equipamentos : []).map(i => ({d:String(i.nome ?? ''), x:String(i.detalhes ?? ''), q:i.quantidade, p:i.valorUnitario, id:i.id, origem:i.origem}))});
+}
+{
+  const lista = lerLista('orcamentos').map(migrarOrcamento);
+  s.numero = String(Math.max(0, ...lista.map(x => parseInt(x.numero, 10) || 0)) + 1).padStart(3, '0');
+  const o = lista.find(x => String(x.id) === params.get('id'));
+  if (o) { orcId = o.id; stOrc = o.status; aplicarOrcamento(o); }
+}
+const salvar = () => { sujo = true; try { localStorage.setItem('orcamentoCfg', JSON.stringify(Object.fromEntries(CFG.map(k => [k, s[k]])))); } catch(e) {} };
+function aviso(msg, ok) {
+  const el = $('#toast'); el.textContent = msg; el.className = ok ? 'on ok' : 'on';
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => { el.className = ''; }, 4000);
+}
+
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmtData = i => { const [y,m,d] = (i||'').split('-'); return y ? `${d}/${m}/${y}` : ''; };
+const validoAte = () => { if (!s.data) return ''; const d = new Date(s.data+'T12:00:00'); d.setDate(d.getDate()+(Number(s.dias)||0)); return fmtData(iso(d)); };
+const totais = () => {
+  const sub = s.itens.reduce((a,i) => a + (+i.q||0)*(+i.p||0), 0);
+  const desc = sub * Math.max(0, Math.min(+s.desconto || 0, 100)) / 100;
+  return {sub, desc, tot: sub-desc};
+};
+const rot = l => { const m = l.match(/^([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ \/&]{1,38}):\s*(.+)$/); return m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(l); };
+const lista = t => String(t||'').split('\n').filter(l => l.trim()).map(l => `<li>${rot(l.trim())}</li>`).join('');
+
+function preview() {
+  const t = totais(), ate = validoAte();
+  $('#totalHero').textContent = brl(t.tot);
+  $('#statusTotal').textContent = 'Total do orçamento: ' + brl(t.tot);
+  $('#qtd').textContent = s.itens.length ? `${s.itens.length} ${s.itens.length === 1 ? 'item' : 'itens'} no orçamento` : 'Nenhum item ainda';
+  $('#papel').classList.toggle('claro', !!s.claro);
+  const ev = [TIPOS[s.tipoEvento], fmtData(s.evData), s.evLocal].filter(Boolean).join(', ');
+  const cond = [
+    s.dias !== '' && `Validade da proposta: ${s.dias} dias após o envio.`,
+    s.pagto && `Forma de pagamento: ${s.pagto}`,
+    s.duracao && `Duração do evento: ${s.duracao}`
+  ].filter(Boolean).join('\n');
+  const rows = s.itens.map(i => {
+    const q = +i.q || 0, p = +i.p || 0;
+    return `<article class="item">
+      <div><h4>${esc(i.d) || '—'}</h4>${i.x ? `<ul>${lista(i.x)}</ul>` : ''}</div>
+      <div class="itv">${q !== 1 ? `<small>${esc(i.q)} × ${brl(p)}</small>` : ''}<span>Investimento</span><strong>${brl(q * p)}</strong></div>
+    </article>`;
+  }).join('') || '<p class="vazio">Escolha um pacote no catálogo ou adicione um item avulso.</p>';
+  $('#papel').innerHTML = `
+    <header class="cab">
+      <img class="logo" src="${LOGO}" alt="" width="72" height="72">
+      <div class="cabt"><b>${esc(s.empNome) || 'Nome da empresa'}</b><span>${esc(s.empContato)}</span></div>
+    </header>
+    <div class="barra"><h2>Orçamento${s.numero ? ' nº ' + esc(s.numero) : ''}</h2>
+      <p>Emitido em ${fmtData(s.data)}${ate ? ` | Proposta válida até ${ate}` : ''}</p></div>
+    <div class="cli"><b>${esc(s.cliNome) || 'Nome do cliente'}</b><span>${esc(s.cliContato)}</span>${ev ? `<span class="ev">Evento: ${esc(ev)}</span>` : ''}</div>
+    <h3>Itens do orçamento</h3>
+    <div class="itens">${rows}</div>
+    <div class="tot">
+      ${t.desc ? `<div><span>Subtotal</span><span>${brl(t.sub)}</span></div><div><span>Desconto (${esc(s.desconto)}%)</span><span>− ${brl(t.desc)}</span></div>` : ''}
+      <div class="g"><span>Investimento</span><span>${brl(t.tot)}</span></div>
+    </div>
+    <section class="caixa">
+      <div><h4>Diferenciais TAG Som e Luz</h4><ul>${lista(s.dif)}</ul></div>
+      <div><h4>Condições comerciais</h4><ul>${lista(cond)}</ul></div>
+    </section>
+    ${s.obs ? `<div class="obs"><b>Observações</b>${esc(s.obs)}</div>` : ''}
+    <div class="ass">
+      <div><i></i><b>${esc(s.resp)}</b><span>${esc(s.empNome)}</span></div>
+      <div><i></i><b>De acordo / aceite do cliente</b><span>Data: ____ / ____ / ________</span></div>
+    </div>`;
+}
+
+function linhas() {
+  const box = $('#itens');
+  box.innerHTML = '';
+  s.itens.forEach((it, i) => {
+    const r = document.createElement('div');
+    r.className = 'linha';
+    r.innerHTML = `
+      <label class="f d">Nome do item<input data-f="d" value="${esc(it.d)}"></label>
+      <button type="button" class="x" aria-label="Remover item ${i+1}">×</button>
+      <label class="f d2">Detalhes (uma linha por tópico)<textarea data-f="x" rows="3">${esc(it.x)}</textarea></label>
+      <label class="f">Quantidade<input data-f="q" type="number" min="0" step="any" value="${esc(it.q)}"></label>
+      <label class="f">Preço unitário (R$)<input data-f="p" type="number" min="0" step="0.01" value="${esc(it.p)}"></label>`;
+    r.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener('input', () => { it[inp.dataset.f] = inp.value; salvar(); agendarPreview(); }));
+    r.querySelector('.x').addEventListener('click', () => { if (!confirm('Remover este item?')) return; s.itens.splice(i,1); salvar(); linhas(); agendarPreview(); });
+    box.appendChild(r);
+  });
+}
+
+function novo(it) {
+  const vazio = s.itens.length === 1 && !s.itens[0].d && !s.itens[0].x && !(+s.itens[0].p);
+  if (vazio) s.itens = [it]; else s.itens.push(it);
+  salvar(); linhas(); agendarPreview();
+}
+
+function campos() {
+  document.querySelectorAll('[data-k]').forEach(el => {
+    el.value = s[el.dataset.k] ?? '';
+    el.addEventListener('input', () => { s[el.dataset.k] = el.value; salvar(); agendarPreview(); });
+  });
+}
+
+const sel = $('#cat');
+sel.innerHTML = '<option value="">Escolha para adicionar…</option>' + CAT.map((g,gi) =>
+  `<optgroup label="${esc(g[0])}">` + g[1].map((c,ci) => `<option value="${gi}-${ci}">${esc(c[0])} – ${brl(c[2])}</option>`).join('') + '</optgroup>').join('');
+sel.addEventListener('change', () => {
+  if (!sel.value) return;
+  const [g,c] = sel.value.split('-'), it = CAT[g][1][c];
+  novo({d:it[0], x:it[1], q:1, p:it[2], origem:'catalogo'});
+  sel.value = '';
+});
+$('#add').addEventListener('click', () => { novo({d:'',x:'',q:1,p:0}); const ins = document.querySelectorAll('#itens .linha:last-child input'); if (ins[0]) ins[0].focus(); });
+function imprimir() {
+  agora(); // garante que o papel reflita o que foi digitado por último
+  const antes = document.title;
+  document.title = `Orcamento ${s.numero} - ${s.cliNome || 'cliente'}`;
+  window.print();
+  document.title = antes;
+}
+$('#imprimir').addEventListener('click', imprimir);
+$('#novo').addEventListener('click', () => {
+  if (sujo && !confirm('Há alterações não salvas. Começar um novo orçamento mesmo assim?')) return;
+  sujo = false; location.href = location.pathname;
+});
+const ts = o => Date.parse(o.dataCriacao) || +o.id || 0;
+const abrirSel = $('#abrir');
+function montarAbrir() {
+  const ord = [...lerLista('orcamentos')].sort((a, b) => ts(b) - ts(a));
+  abrirSel.style.display = ord.length ? '' : 'none';
+  abrirSel.innerHTML = '<option value="">Abrir orçamento salvo…</option>' + ord.map(o => `<option value="${esc(o.id)}">${esc(o.numero ? 'nº ' + o.numero + ' – ' : '')}${esc(o.cliente)}</option>`).join('');
+  abrirSel.value = orcId ? String(orcId) : '';
+}
+abrirSel.addEventListener('change', () => {
+  if (!abrirSel.value) return;
+  if (sujo && !confirm('Há alterações não salvas. Abrir outro orçamento mesmo assim?')) { abrirSel.value = ''; return; }
+  sujo = false; location.href = location.pathname + '?id=' + encodeURIComponent(abrirSel.value);
+});
+montarAbrir();
+function montarDados() {
+  const t = totais();
+  const equipamentos = s.itens.map((i, n) => {
+    const q = +i.q || 0, p = +i.p || 0, estoque = i.origem === 'estoque';
+    return {id: estoque ? i.id : -(n + 1), nome: i.d || 'Item sem nome', detalhes: i.x || '', quantidade: q, valorUnitario: p, subtotal: q * p, origem: i.origem || 'avulso'};
+  });
+  return {_schemaVersion:2, cliente:s.cliNome.trim(), clienteContato:s.cliContato, tipoEvento:s.tipoEvento, data:s.evData, local:s.evLocal, numero:s.numero,
+    dataEmissao:s.data, dias:s.dias, desconto:s.desconto, pagto:s.pagto, duracao:s.duracao, observacoes:s.obs, equipamentos, subtotal:t.sub, total:t.tot,
+    empNome:s.empNome, empContato:s.empContato, resp:s.resp, dif:s.dif, claro:s.claro};
+}
+const invalido = (el, msg) => {
+  el.classList.add('invalido');
+  el.scrollIntoView({block:'center', behavior:'smooth'});
+  el.focus({preventScroll:true});
+  aviso(msg);
+};
+document.addEventListener('input', e => e.target.classList.remove('invalido'));
+document.addEventListener('change', e => e.target.classList.remove('invalido'));
+const normNum = n => String(n ?? '').trim().replace(/^0+(?=\d)/, '');
+function salvarOrcamento() {
+  if (!s.cliNome.trim()) return invalido($('[data-k=cliNome]'), 'Informe o nome do cliente.');
+  if (!s.evData) return invalido($('[data-k=evData]'), 'Informe a data do evento.');
+  if (!s.itens.length) return invalido($('#cat'), 'Adicione pelo menos um item.');
+  const dados = montarDados();
+  const lista = lerLista('orcamentos'), i = lista.findIndex(o => o.id == orcId);
+  const existe = orcId && i !== -1, novoId = existe ? orcId : Date.now();
+  const colisao = normNum(s.numero) && lista.find(o => o.id != novoId && normNum(o.numero) === normNum(s.numero));
+  if (colisao && !confirm(`Já existe um orçamento com o número "${s.numero}". Salvar mesmo assim?`)) return;
+  if (existe) lista[i] = {...lista[i], ...dados};
+  else lista.push({id:novoId, ...dados, status:'pendente', dataCriacao:new Date().toISOString()});
+  try { localStorage.setItem('orcamentos', JSON.stringify(lista)); }
+  catch(e) { return aviso('Erro ao salvar: armazenamento cheio. Exporte um backup e remova orçamentos antigos.'); }
+  orcId = novoId; sujo = false;
+  try { history.replaceState(null, '', location.pathname + '?id=' + orcId); } catch(e) {}
+  montarAbrir();
+  $('#salvoEm').textContent = 'Salvo às ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  aviso('Orçamento salvo.', true);
+}
+$('#salvar').addEventListener('click', salvarOrcamento);
+$('#salvarMobile').addEventListener('click', salvarOrcamento);
+
+function baixar(nome, obj) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nome; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const lerCfg = () => { try { return JSON.parse(localStorage.getItem('orcamentoCfg') || '{}'); } catch(e) { return {}; } };
+$('#exportar').addEventListener('click', () => baixar(`orcamento-${s.numero}.json`, montarDados()));
+$('#exportarTudo').addEventListener('click', () => baixar(`backup-tag-${hoje()}.json`,
+  {_schemaVersion:2, exportadoEm:new Date().toISOString(), orcamentos:lerLista('orcamentos'), equipamentos:lerLista('equipamentos'), cfg:lerCfg()}));
+
+function importarBackup(d) {
+  const validos = d.orcamentos.filter(o => o && typeof o === 'object' && o.cliente && Array.isArray(o.equipamentos));
+  if (!validos.length) return aviso('Arquivo JSON inválido.');
+  const atual = lerLista('orcamentos'), ids = new Set(atual.map(o => String(o.id)));
+  const novos = validos.filter(o => !ids.has(String(o.id)));
+  if (!novos.length) return aviso('Todos os orçamentos deste backup já existem aqui.', true);
+  if (!confirm(`O backup tem ${validos.length} orçamentos; ${novos.length} ainda não existem aqui e serão adicionados. Os que já existem não serão alterados. Continuar?`)) return;
+  try {
+    localStorage.setItem('orcamentos', JSON.stringify([...atual, ...novos.map(migrarOrcamento)]));
+    if (!lerLista('equipamentos').length && Array.isArray(d.equipamentos) && d.equipamentos.length) localStorage.setItem('equipamentos', JSON.stringify(d.equipamentos));
+    if (!localStorage.getItem('orcamentoCfg') && d.cfg && typeof d.cfg === 'object') localStorage.setItem('orcamentoCfg', JSON.stringify(d.cfg));
+  } catch(e) { return aviso('Erro ao importar: armazenamento cheio ou indisponível.'); }
+  montarAbrir();
+  aviso(`${novos.length} orçamentos importados.`, true);
+}
+$('#importar').addEventListener('change', e => {
+  const arq = e.target.files[0];
+  e.target.value = '';
+  if (!arq) return;
+  const rd = new FileReader();
+  rd.onerror = () => aviso('Não foi possível ler o arquivo.');
+  rd.onload = () => {
+    let d;
+    try { d = JSON.parse(rd.result); } catch(err) { return aviso('Arquivo JSON inválido.'); }
+    if (d && Array.isArray(d.orcamentos)) return importarBackup(d);
+    if (!d || typeof d !== 'object' || !d.cliente || !Array.isArray(d.equipamentos)) return aviso('Arquivo JSON inválido.');
+    aplicarOrcamento(d);
+    orcId = null; stOrc = ''; sujo = true;
+    document.querySelectorAll('[data-k]').forEach(el => { el.value = s[el.dataset.k] ?? ''; });
+    $('#claro').checked = !!s.claro; linhas(); agora();
+    try { history.replaceState(null, '', location.pathname); } catch(err) {}
+    montarAbrir();
+    aviso('JSON importado. Revise e salve.', true);
+  };
+  rd.readAsText(arq);
+});
+window.addEventListener('beforeunload', e => { if (!sujo) return; e.preventDefault(); e.returnValue = ''; });
+window.addEventListener('beforeprint', agora);
+
+const LOCAIS = {'barracao':'Barracão', 'silene':'Silene', 'san-carlo':'San Carlo', 'manutencao':'Manutenção', 'fernando-rancho':'Fernando Rancho'};
+const CATS = {estrutura:'Estruturas', iluminacao:'Iluminação', som:'Sonorização', projecao:'Projeção', controle:'Controles', acessorio:'Acessórios'};
+// Estoque inicial (o mesmo do sistema da TAG). Se o navegador já tiver uma lista de equipamentos salva, ela é usada no lugar desta.
+const ESTOQUE_PADRAO = `1|Caixa de Som JBL|4|som|barracao
+2|Mesa de Som Yamaha|2|som|barracao
+3|Microfone Sem Fio|6|som|silene
+4|Par 56 LED|24|iluminacao|barracao
+5|Scanner Laser|2|iluminacao|san-carlo
+6|Estrutura Metalica 6x6|2|estrutura|barracao
+7|Projetor Epson|1|projecao|silene
+8|Cabo de Rede 20m|10|acessorio|barracao
+9|Estrutura Q30 1m|4|estrutura|barracao
+10|Estrutura Q30 1,5m|4|estrutura|barracao
+11|Estrutura Q30 2,5m|6|estrutura|barracao
+12|Estrutura Q30 3m|6|estrutura|barracao
+13|Estrutura Q30 Cubos|8|estrutura|barracao
+14|Estrutura Q30 Pés|9|estrutura|barracao
+15|Estrutura Q30 Curva Grande|4|estrutura|barracao
+16|Estrutura Q30 Curva Pequena|4|estrutura|barracao
+17|Estrutura Q30 Sliver|4|estrutura|barracao
+18|Estrutura Q30 Pal de Carga|4|estrutura|barracao
+19|Estrutura Q30 Cinta de Sliver|4|estrutura|barracao
+20|Estrutura Q20 1m|11|estrutura|barracao
+21|Estrutura Q20 1m|16|estrutura|san-carlo
+22|Estrutura Q20 0,5m|4|estrutura|san-carlo
+23|Estrutura Q20 Curva Grande|4|estrutura|san-carlo
+24|Estrutura Q20 Curva Pequena|4|estrutura|barracao
+25|Estrutura Q20 Cubo|3|estrutura|barracao
+26|Estrutura Q20 Cubo|1|estrutura|silene
+27|Escada Pequena|2|estrutura|barracao
+28|Escada Grande|1|estrutura|barracao
+29|Pista de LED|4|iluminacao|barracao
+30|Placa de LED|16|iluminacao|barracao
+31|Placa infinytparis|20|iluminacao|barracao
+32|Placa Paris|36|iluminacao|barracao
+33|Placa de DJ Paris|4|iluminacao|barracao
+34|Canhão Amber|20|iluminacao|barracao
+35|Canhão RGB|60|iluminacao|barracao
+36|Canhão RGB Banda|20|iluminacao|barracao
+37|Canhão RGB|4|iluminacao|silene
+38|Luz Néon|16|iluminacao|barracao
+39|Ribalta UV|12|iluminacao|barracao
+40|Lâmpada Luz Negra|4|iluminacao|barracao
+41|Estrobo|2|iluminacao|barracao
+42|Estrobo de LED|1|iluminacao|barracao
+43|Estrobo de Lâmpada|1|iluminacao|silene
+44|Laser|1|iluminacao|barracao
+45|Wale|3|iluminacao|barracao
+46|Wale|1|iluminacao|barracao
+47|Wale|2|iluminacao|silene
+48|Movie de LED|3|iluminacao|barracao
+49|Movie de LED|4|iluminacao|silene
+50|Globo Espelhado Grande|3|iluminacao|barracao
+51|Globo Espelhado 30cm|9|iluminacao|silene
+52|Skypaper|1|iluminacao|barracao
+53|Refletor de LED 50w|4|iluminacao|barracao
+54|Refletor de Lâmpada P|7|iluminacao|barracao
+55|Refletor de Lâmpada G|5|iluminacao|barracao
+56|Canhão de Lâmpada|20|iluminacao|barracao
+57|HQI|10|iluminacao|barracao
+58|Reator HQI|8|iluminacao|barracao
+59|Pim Bim|11|iluminacao|barracao
+60|Caixa Grave 18 Leacs|1|som|barracao
+61|Caixa Grave 15 JBL Selenium|1|som|barracao
+62|Caixa 12 JBL Selenium Master|2|som|barracao
+63|Caixa 12 JBL Selenium JBL|1|som|barracao
+64|Caixa 12 JBL Selenium Master|1|som|barracao
+65|Caixa 15 JBL Selenium Master|2|som|barracao
+66|Caixa 15 Transdutori|1|som|barracao
+67|Caixa 15 Passiva|2|som|silene
+68|Caixa Grave 18 Duplo|4|som|barracao
+69|Microfone Karsect|2|som|barracao
+70|Microfone Heat set|1|som|barracao
+71|Microfone AKG|2|som|barracao
+72|Microfone Shure com fio|1|som|barracao
+73|Microfone Lê Som|1|som|silene
+74|Mesa de Som Oneal|1|som|silene
+75|Mesa de Som Behringer|2|som|barracao
+76|Mesa de Som Wattsom P|1|som|barracao
+77|Mesa de Som Wattsom G|2|som|barracao
+78|Controladora DJ Wego|1|som|barracao
+79|Controladora DJ DDJ Ergo|1|som|barracao
+80|Controladora DJ Xpoint|2|som|barracao
+81|Projetor|1|projecao|silene
+82|Televisão Philco 48|4|projecao|barracao
+83|Televisão Philco 39|2|projecao|silene
+84|Televisão Philco 43|2|projecao|barracao
+85|Televisão Philco 39|2|projecao|manutencao
+86|Tripé|4|acessorio|barracao
+87|Pedestal|4|acessorio|barracao
+88|Máquina de Fumaça|5|acessorio|barracao
+89|Inflável Estrela|4|acessorio|barracao
+90|Inflável Quadrado|2|acessorio|barracao
+91|Inflável Tubo|2|acessorio|barracao
+92|Culer|4|acessorio|barracao
+93|Mesa DMX512 Preta|3|controle|barracao
+94|Mesa DMX512 Operator|1|controle|silene
+95|Mesa DMX512 Verde|1|controle|barracao
+96|Control 512 Pista infinytparis|1|controle|barracao
+97|Control 512 Pista de LED|1|controle|barracao
+98|Control 512 Azul|1|controle|fernando-rancho
+99|Mesa Pilot|1|controle|barracao
+100|Módulo de Palco 2x1|10|estrutura|barracao
+101|Tábua de Palco 2x1|10|estrutura|barracao`.split('\n').map(l => { const [id, material, quantidade, categoria, local] = l.split('|'); return {id:+id, material, quantidade:+quantidade, categoria, local}; });
+const guardados = lerLista('equipamentos');
+const equip = guardados.length ? guardados : ESTOQUE_PADRAO;
+const VAL = {som:150, iluminacao:80, estrutura:300, projecao:200, controle:100, acessorio:50};
+const est = $('#est');
+est.innerHTML = '<option value="">Escolha para adicionar…</option>' + Object.keys(CATS).map(c => {
+  const grupo = equip.filter(e => e.categoria === c && e.quantidade > 0);
+  return grupo.length ? `<optgroup label="${CATS[c]}">` + grupo.map(e => `<option value="${esc(e.id)}">${esc(e.material)} (${esc(e.quantidade)} disp.${e.local ? ' – ' + esc(LOCAIS[e.local] || e.local) : ''})</option>`).join('') + '</optgroup>' : '';
+}).join('');
+est.addEventListener('change', () => {
+  const e = equip.find(x => String(x.id) === est.value);
+  if (e) novo({d:e.material, x:'', q:1, p:VAL[e.categoria] || 100, id:e.id, origem:'estoque'});
+  est.value = '';
+});
+
+campos(); linhas(); preview();
+if (stOrc === 'aprovado') aviso('Orçamento já aprovado: alterar os itens não atualiza o evento nem o estoque reservado.');
+if (params.get('id') && !orcId) aviso('Orçamento não encontrado. Criando novo.');
+if (params.get('pdf')) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => { if (confirm('Gerar PDF agora?')) imprimir(); }, 50));
+$('#claro').checked = !!s.claro;
+// Tema: ação deliberada, então o preview é imediato (sem debounce)
+$('#claro').addEventListener('change', e => { s.claro = e.target.checked; salvar(); agora(); });
+})();
+</script>
+</body>
+</html>
